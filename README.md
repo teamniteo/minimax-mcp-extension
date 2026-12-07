@@ -26,7 +26,7 @@ Tools (read + attachment upload):
 | `add_received_invoice_attachment` | `POST .../receivedinvoices/{id}/attachments` |
 | `create_issued_invoice` | `POST /api/orgs/{id}/issuedinvoices` |
 | `create_received_invoice` | `POST /api/orgs/{id}/receivedinvoices` |
-| `perform_issued_invoice_action` | `PUT .../issuedinvoices/{id}/actions/{action}_{rowVersion}` |
+| `perform_issued_invoice_action` | `PUT .../issuedinvoices/{id}/actions/{action}?rowVersion=...` |
 | `create_customer` | `POST /api/orgs/{id}/customers` |
 | `create_item` | `POST /api/orgs/{id}/items` |
 | `get_current_user_profile` | `GET /api/currentuser/profile` |
