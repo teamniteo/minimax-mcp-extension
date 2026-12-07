@@ -428,11 +428,9 @@ export function registerTools(server: McpServer, api: ApiClient): void {
         .describe("Optional reason, only used with the issueCancellation action"),
     },
     guard(async ({ organisationId, issuedInvoiceId, actionName, rowVersion, issueCancellationReason }) => {
-      const segment = `${actionName}_${encodeURIComponent(rowVersion as string)}`;
-      let endpoint = `/api/orgs/${organisationId}/issuedinvoices/${issuedInvoiceId}/actions/${segment}`;
-      if (issueCancellationReason) {
-        endpoint += query({ issueCancellationReason });
-      }
+      const endpoint =
+        `/api/orgs/${organisationId}/issuedinvoices/${issuedInvoiceId}/actions/${actionName}` +
+        query({ rowVersion, issueCancellationReason });
       return ok("Issued invoice action result", await api.callApi("PUT", endpoint));
     }),
   );

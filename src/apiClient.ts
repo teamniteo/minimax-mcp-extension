@@ -39,7 +39,7 @@ export class ApiClient {
     // Capture the Location header so callers can get a created resource's ID
     // without a follow-up list/search request.
     const location = resp.headers.get("location") ?? undefined;
-    const createdId = location?.match(/\/(\d+)(?:[/?#].*)?$/)?.[1];
+    const createdId = location?.split(/[?#]/)[0].match(/(\d+)\D*$/)?.[1];
     return { statusCode: resp.status, body, location, createdId };
   }
 
